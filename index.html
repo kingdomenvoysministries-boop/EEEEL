@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EEWM — Eternal Excellencies Women Ministry</title>
+  
+  <style>
+    :root {
+      --plum:    #1B1F4A;
+      --ivory:   #FAF8F4;
+      --gold:    #B8963E;
+      --rose:    #4A5C4D;
+      --charcoal:#1E2347;
+      --gold-light: #d4a84b;
+      --plum-mid: #1B1F4A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ══════════════════════════════
+       NAVIGATION
+    ══════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(27,31,74,0.97);
+      padding: 0 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+      border-bottom: 1px solid rgba(184,150,62,0.25);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .nav-logo span { display: block; font-size: 0.55rem; color: var(--gold-light); letter-spacing: 0.28em; font-weight: 400; margin-top: 2px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--ivory);
+      text-decoration: none;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; left: 0; bottom: 0;
+      width: 0; height: 1.5px;
+      background: var(--gold);
+      transition: width 0.35s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a.active { color: var(--gold); }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--gold); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 68px; left: 0; right: 0;
+      background: rgba(27,31,74,0.98); flex-direction: column;
+      padding: 2rem; gap: 1.5rem; z-index: 999;
+      border-bottom: 1px solid rgba(184,150,62,0.3);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.2em;
+      color: var(--ivory); text-decoration: none; text-transform: uppercase;
+      padding-bottom: 6px; border-bottom: 1px solid rgba(184,150,62,0.15);
+    }
+    .mobile-menu a.active, .mobile-menu a:hover { color: var(--gold); }
+
+    @media(max-width:768px){
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ══════════════════════════════
+       HERO CAROUSEL
+    ══════════════════════════════ */
+    .hero {
+      position: relative;
+      height: 100vh; min-height: 640px;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute; inset: 0;
+      opacity: 0; transition: opacity 1.2s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .slide.active { opacity: 1; }
+
+    /* Slide backgrounds — rich plum with decorative texture */
+    .slide-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+    }
+    .slide-1 .slide-bg { background: #1B1F4A; }
+    .slide-2 .slide-bg { background: #22285A; }
+    .slide-3 .slide-bg { background: #1B1F4A; }
+
+    /* Decorative overlay pattern */
+    .slide-bg::after { }
+
+    /* Image placeholder in hero */
+    .slide-img-placeholder {
+      position: absolute; inset: 0;
+      background: inherit;
+    }
+    .slide-img-placeholder[data-label]::before {
+      content: attr(data-label);
+      position: absolute; bottom: 12px; right: 16px;
+      font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.15em;
+      color: rgba(184,150,62,0.4); text-transform: uppercase;
+    }
+
+    .hero-overlay { position: absolute; inset: 0; background: rgba(27,31,74,0.7); }
+
+    /* Gold decorative lines */
+    .hero-deco {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none; overflow: hidden;
+    }
+    .hero-deco::before { }
+    .hero-deco::after { }
+
+    /* Big decorative circle */
+    .hero-circle {
+      position: absolute; right: -10vw; top: 50%;
+      transform: translateY(-50%);
+      width: 60vw; height: 60vw; max-width: 700px; max-height: 700px;
+      border: 1px solid rgba(184,150,62,0.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-circle::before {
+      content: '';
+      position: absolute; inset: 30px;
+      border: 1px solid rgba(184,150,62,0.08);
+      border-radius: 50%;
+    }
+
+    .slide-content {
+      position: relative; z-index: 2;
+      max-width: 780px;
+      padding: 0 4rem;
+      margin-top: 60px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .slide-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem; letter-spacing: 0.35em;
+      color: var(--gold); text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: 1rem;
+      justify-content: center;
+    }
+    .slide-label::before {
+      content: ''; display: block;
+      width: 36px; height: 1px; background: var(--gold);
+    }
+    .slide-label::after {
+      content: ''; display: block;
+      width: 36px; height: 1px; background: var(--gold);
+    }
+    .slide-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900;
+      color: var(--ivory);
+      line-height: 1.05;
+      margin-bottom: 1.4rem;
+    }
+    .slide-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .slide-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+      color: rgba(250,248,244,0.78);
+      line-height: 1.8;
+      max-width: 520px;
+      margin-bottom: 2.4rem;
+      text-align: center;
+    }
+    .slide-scripture { font-family: 'EB Garamond', serif; font-style: italic;
+      font-family: \'EB Garamond\', serif; font-style: italic;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      margin-bottom: 2.2rem;
+      padding: 0.6rem 1.2rem;
+      border-left: none;
+      border-top: 1px solid rgba(184,150,62,0.4);
+      border-bottom: 1px solid rgba(184,150,62,0.4);
+      text-align: center;
+    }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.18em;
+      text-transform: uppercase; text-decoration: none;
+      padding: 0.85rem 2rem;
+      border: 1.5px solid var(--gold);
+      color: var(--ivory); background: transparent;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    .hero-btn:hover { background: var(--gold); color: var(--plum); }
+    .hero-btn-solid {
+      background: var(--gold); color: var(--plum);
+    }
+    .hero-btn-solid:hover { background: transparent; color: var(--ivory); }
+
+    /* Arrows */
+    .carousel-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      z-index: 10; background: rgba(184,150,62,0.2);
+      border: 1px solid rgba(184,150,62,0.4);
+      color: var(--gold); cursor: pointer;
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      transition: background 0.3s;
+    }
+    .carousel-arrow:hover { background: rgba(184,150,62,0.4); }
+    .arrow-prev { left: 1.5rem; }
+    .arrow-next { right: 1.5rem; }
+
+    /* Dots */
+    .carousel-dots {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 0.7rem; z-index: 10;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(184,150,62,0.35);
+      cursor: pointer; transition: all 0.3s;
+      border: 1px solid rgba(184,150,62,0.5);
+    }
+    .dot.active { background: var(--gold); transform: scale(1.3); }
+
+    /* Slide counter */
+    .slide-counter {
+      position: absolute; right: 2rem; bottom: 2rem;
+      font-family: 'Cinzel', serif; font-size: 0.65rem;
+      color: rgba(184,150,62,0.5); letter-spacing: 0.15em; z-index: 10;
+    }
+
+    /* ══════════════════════════════
+       SECTION SHARED STYLES
+    ══════════════════════════════ */
+    section { position: relative; }
+
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem; letter-spacing: 0.4em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+      font-weight: 700; color: var(--plum);
+      margin-bottom: 0.5rem;
+    }
+    .section-title-ivory { color: var(--ivory); }
+
+    .section-rule {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; margin-bottom: 1rem;
+    }
+    .section-rule::before, .section-rule::after {
+      content: ''; flex: 1; max-width: 80px; height: 1px; background: var(--gold);
+    }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+
+    /* Clip-path diagonal dividers */
+    .clip-bottom-right {
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 60px), 0 100%);
+      margin-bottom: -30px;
+    }
+    .clip-top-left {
+      clip-path: polygon(0 60px, 100% 0, 100% 100%, 0 100%);
+      margin-top: -30px; padding-top: calc(30px + 5rem);
+    }
+
+    /* Scroll animation */
+    .fade-up { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+
+    /* Img placeholder */
+    .img-placeholder {
+      background: #1B1F4A;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(27,31,74,0.35);
+      font-family: 'Cinzel', serif; font-size: 0.6rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      text-align: center; padding: 1rem;
+    }
+
+    /* ══════════════════════════════
+       FLAGSHIP PULSE SECTION
+    ══════════════════════════════ */
+    .flagship {
+      background: var(--plum);
+      padding: 6rem 2rem;
+    }
+    .flagship-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center;
+    }
+    .flagship-text .section-label { color: var(--gold); }
+    .flagship-text .section-title { color: var(--ivory); }
+    .flagship-text p {
+      font-size: 1rem; line-height: 1.85;
+      color: rgba(250,248,244,0.75); margin-bottom: 1.5rem;
+    }
+    .flagship-text .scripture { font-family: 'EB Garamond', serif; font-style: italic;
+      font-family: \'EB Garamond\', serif; font-style: italic; font-style: italic;
+      color: var(--gold-light); font-size: 0.92rem;
+      border-left: 2px solid var(--gold); padding-left: 1rem;
+      margin-bottom: 2rem;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'Cinzel', serif; font-size: 0.68rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      padding: 0.8rem 1.7rem;
+      border: 1.5px solid var(--gold);
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-gold { background: var(--gold); color: var(--plum); }
+    .btn-gold:hover { background: transparent; color: var(--gold); }
+    .btn-outline { background: transparent; color: var(--ivory); }
+    .btn-outline:hover { background: var(--gold); color: var(--plum); }
+    .btn-whatsapp { background: #25D366; border-color: #25D366; color: #fff; }
+    .btn-whatsapp:hover { background: transparent; color: #25D366; border-color: #25D366; }
+
+    /* Pulsing card */
+    .flagship-card {
+      background: rgba(184,150,62,0.06);
+      border: 1.5px solid var(--gold);
+      padding: 2.5rem;
+      position: relative;
+      animation: pulse-border 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-border { 0%, 100% { border-color: var(--gold); } 50% { border-color: var(--gold-light); } }
+      50% { }
+    }
+    .flagship-card::before {
+      content: 'FLAGSHIP EVENT';
+      font-family: 'Cinzel', serif; font-size: 0.55rem; letter-spacing: 0.4em;
+      color: var(--gold); position: absolute; top: -10px; left: 1.5rem;
+      background: var(--plum); padding: 0 0.75rem;
+    }
+    .flagship-card .event-name {
+      font-family: 'Cinzel', serif; font-size: 1.9rem;
+      color: var(--ivory); font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem;
+    }
+    .flagship-card .event-date {
+      font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.2em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .flagship-card .event-desc {
+      font-size: 0.92rem; color: rgba(250,248,244,0.7); line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+    .flagship-card .event-meta {
+      display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.8rem;
+    }
+    .flagship-card .event-meta span {
+      font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.12em;
+      color: rgba(184,150,62,0.8); text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    @media(max-width: 860px){
+      .flagship-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ══════════════════════════════
+       3 PILLARS
+    ══════════════════════════════ */
+    .pillars {
+      background: var(--ivory);
+      padding: 6rem 2rem 7rem;
+    }
+    .pillars-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    .pillar-card {
+      background: #fff;
+      border-top: 3px solid var(--gold);
+      padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+    .pillar-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      border: 1.5px solid transparent;
+      transition: border-color 0.35s ease;
+      pointer-events: none;
+    }
+    .pillar-card:hover { transform: translateY(-6px); }
+    .pillar-card:hover::before { border-color: var(--gold); }
+
+    .pillar-img {
+      width: 100%; height: 180px; margin-bottom: 1.5rem;
+    }
+    .pillar-number {
+      font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.4em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 0.7rem;
+    }
+    .pillar-name {
+      font-family: 'Cinzel', serif; font-size: 1.45rem;
+      font-weight: 700; color: var(--plum); margin-bottom: 0.8rem; line-height: 1.25;
+    }
+    .pillar-desc {
+      font-size: 0.9rem; line-height: 1.75;
+      color: rgba(42,42,42,0.75); margin-bottom: 1rem;
+    }
+    .pillar-scripture {
+      font-family: 'Montserrat', sans-serif; font-style: italic;
+      font-size: 0.8rem; color: var(--gold);
+      padding-top: 0.8rem; border-top: 1px solid rgba(184,150,62,0.25);
+    }
+
+    @media(max-width:860px){ .pillars-grid { grid-template-columns: 1fr; } }
+    @media(min-width:560px) and (max-width:860px){ .pillars-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* ══════════════════════════════
+       BOOK TEASER
+    ══════════════════════════════ */
+    .book-teaser {
+      background: #2D1B69;
+      padding: 6rem 2rem;
+      clip-path: polygon(0 40px, 100% 0, 100% calc(100% - 40px), 0 100%);
+      margin: -20px 0;
+      padding-top: calc(40px + 5rem);
+    }
+    .book-inner {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: auto 1fr; gap: 4rem;
+      align-items: center;
+    }
+    .book-cover {
+      width: 220px; flex-shrink: 0;
+      position: relative;
+    }
+    .book-cover .img-placeholder { height: 320px; width: 220px; }
+    .book-cover::after {
+      content: '';
+      position: absolute; top: 10px; left: 10px;
+      inset: 10px; border: 1px solid rgba(184,150,62,0.3);
+      pointer-events: none;
+    }
+    .book-info .section-label { color: var(--gold-light); }
+    .book-info .book-title {
+      font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900; color: var(--ivory); line-height: 1.15; margin-bottom: 0.4rem;
+    }
+    .book-info .book-author {
+      font-family: 'Montserrat', sans-serif; font-style: italic;
+      font-size: 1rem; color: rgba(250,248,244,0.65); margin-bottom: 1.2rem;
+    }
+    .book-info .book-desc {
+      font-size: 0.95rem; line-height: 1.8;
+      color: rgba(250,248,244,0.72); margin-bottom: 1.5rem;
+    }
+    .book-price {
+      font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700;
+      color: var(--gold); margin-bottom: 2rem;
+    }
+    .book-price span {
+      font-size: 0.7rem; letter-spacing: 0.2em; color: rgba(184,150,62,0.6);
+      display: block; margin-bottom: 0.2rem;
+    }
+
+    @media(max-width: 700px){
+      .book-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .book-info .btn-group { justify-content: center; }
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      background: var(--charcoal);
+      padding: 4rem 2rem 0;
+      margin-top: 30px;
+    }
+    .footer-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem;
+      padding-bottom: 3rem;
+    }
+    .footer-logo {
+      font-family: 'Cinzel', serif; font-size: 1.1rem;
+      font-weight: 700; color: var(--gold); letter-spacing: 0.1em;
+      text-decoration: none; display: block; margin-bottom: 0.5rem;
+    }
+    .footer-tagline {
+      font-family: 'Montserrat', sans-serif; font-style: italic;
+      font-size: 0.82rem; color: rgba(250,248,244,0.5);
+      line-height: 1.6; margin-top: 0.5rem;
+    }
+    .footer-heading {
+      font-family: 'Cinzel', serif; font-size: 0.62rem;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem; border-bottom: 1px solid rgba(184,150,62,0.2);
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.6rem; }
+    .footer-links a {
+      font-size: 0.85rem; color: rgba(250,248,244,0.6);
+      text-decoration: none; transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .social-icons { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .social-icon {
+      width: 36px; height: 36px; border: 1px solid rgba(184,150,62,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(250,248,244,0.6); font-size: 0.8rem;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .social-icon:hover { border-color: var(--gold); color: var(--gold); background: rgba(184,150,62,0.1); }
+    .email-capture { display: flex; flex-direction: column; gap: 0.7rem; }
+    .email-capture input {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(184,150,62,0.25);
+      color: var(--ivory); padding: 0.6rem 0.9rem; font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem; outline: none; transition: border-color 0.3s;
+    }
+    .email-capture input::placeholder { color: rgba(250,248,244,0.35); }
+    .email-capture input:focus { border-color: var(--gold); }
+    .email-capture button {
+      font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.18em;
+      text-transform: uppercase; cursor: pointer;
+      padding: 0.65rem; background: var(--gold); color: var(--plum);
+      border: none; transition: background 0.3s, color 0.3s;
+    }
+    .email-capture button:hover { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(184,150,62,0.2);
+      padding: 1.2rem 0;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .footer-bottom p {
+      font-family: 'Cinzel', serif; font-size: 0.6rem;
+      letter-spacing: 0.12em; color: rgba(250,248,244,0.35);
+    }
+    footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    @media(max-width: 860px){ .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width: 480px){ .footer-grid { grid-template-columns: 1fr; } }
+  
+    @media(max-width:768px) {
+      .arrow-prev, .arrow-next { bottom: 2rem; top: auto; width: 36px; height: 36px; }
+    }
+  </style>
+  
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     NAVIGATION
+══════════════════════════════ -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">EEWM<span>Eternal Excellencies Women Ministry</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="events.html">Events &amp; Media</a></li>
+    <li><a href="bookstore.html">Bookstore</a></li>
+    <li><a href="join.html">Join Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" class="active">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="events.html">Events &amp; Media</a>
+  <a href="bookstore.html">Bookstore</a>
+  <a href="join.html">Join Us</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- ══════════════════════════════
+     HERO CAROUSEL
+══════════════════════════════ -->
+<section class="hero" id="hero">
+
+  <!-- Slide 1 -->
+  <div class="slide slide-1 active">
+    <div class="slide-bg"></div>
+    <div class="slide-img-placeholder img-placeholder" data-label="hero-slide-1.jpg" style="position:absolute;inset:0;opacity:0.25;background: #1B1F4A;"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-deco"></div>
+    <div class="hero-circle"></div>
+    <div class="slide-content">
+      <p class="slide-label">Women of Purpose</p>
+      <h1 class="slide-title">Rising in<br /><em>Eternal</em><br />Excellency</h1>
+      <p class="slide-sub">A movement of women walking boldly in faith, purpose, and divine calling — rooted in Kenya, reaching the generations.</p>
+      <p class="slide-scripture"><em>"Whereas you have been forsaken and hated, with no one passing through, I will make you majestic forever, a joy of many generations." — Isaiah 60:15</em></p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+        <a href="about.html" class="hero-btn">Discover EEWM</a>
+        <a href="join.html" class="hero-btn hero-btn-solid">Join the Movement</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide slide-2">
+    <div class="slide-bg"></div>
+    <div class="slide-img-placeholder img-placeholder" data-label="hero-slide-2.jpg" style="position:absolute;inset:0;opacity:0.25;background: #1B1F4A;"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-deco"></div>
+    <div class="hero-circle"></div>
+    <div class="slide-content">
+      <p class="slide-label">Discipleship &amp; Growth</p>
+      <h1 class="slide-title">Rooted.<br /><em>Flourishing.</em><br />Unstoppable.</h1>
+      <p class="slide-sub">Every woman deserves to know who she is in Christ. EEWM walks with you — through study, community, and unwavering encouragement.</p>
+      <p class="slide-scripture">"I can do all things through Christ who strengthens me." — Philippians 4:13</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+        <a href="events.html" class="hero-btn">Upcoming Events</a>
+        <a href="about.html" class="hero-btn hero-btn-solid">Our Vision</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide slide-3">
+    <div class="slide-bg"></div>
+    <div class="slide-img-placeholder img-placeholder" data-label="hero-slide-3.jpg" style="position:absolute;inset:0;opacity:0.25;background: #1B1F4A;"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-deco"></div>
+    <div class="hero-circle"></div>
+    <div class="slide-content">
+      <p class="slide-label">A Joy of Many Generations</p>
+      <h1 class="slide-title">Building<br /><em>Legacy</em><br />Together</h1>
+      <p class="slide-sub">From daughters to mothers to grandmothers — EEWM is weaving a tapestry of faith that spans every generation in our communities.</p>
+      <p class="slide-scripture">"Your people will rebuild the ancient ruins." — Isaiah 58:12</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+        <a href="contact.html" class="hero-btn">Get in Touch</a>
+        <a href="bookstore.html" class="hero-btn hero-btn-solid">Our Bookstore</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-arrow arrow-prev" id="prev-btn" aria-label="Previous">&#8592;</button>
+  <button class="carousel-arrow arrow-next" id="next-btn" aria-label="Next">&#8594;</button>
+
+  <div class="carousel-dots">
+    <div class="dot active" data-index="0"></div>
+    <div class="dot" data-index="1"></div>
+    <div class="dot" data-index="2"></div>
+  </div>
+
+  <div class="slide-counter"><span id="slide-num">01</span> / 03</div>
+</section>
+
+<!-- ══════════════════════════════
+     FLAGSHIP PULSE SECTION
+══════════════════════════════ -->
+<section class="flagship clip-bottom-right" id="flagship">
+  <div class="flagship-inner">
+    <div class="flagship-text fade-up">
+      <p class="section-label">&#9670; Every Month</p>
+      <h2 class="section-title section-title-ivory">Second Saturday<br />Gathering</h2>
+      <p>Our flagship monthly gathering is where EEWM comes alive. Every Second Saturday, women from across Nairobi come together for worship, the Word, fellowship, and empowerment — leaving renewed and filled.</p>
+      <p class="scripture">"Not forsaking the assembling of ourselves together, as the manner of some is; but exhorting one another." — Hebrews 10:25</p>
+      <div class="btn-group">
+        <a href="https://wa.me/254790822347?text=Hello%2C%20I%27d%20like%20to%20know%20more%20about%20the%20Second%20Saturday%20gathering." class="btn btn-whatsapp" target="_blank" rel="noopener">
+          &#128172; WhatsApp Us
+        </a>
+        <a href="https://maps.google.com/?q=Kingdom+Envoys+Ministries+Nairobi" class="btn btn-outline" target="_blank" rel="noopener">
+          &#128205; Get Directions
+        </a>
+      </div>
+    </div>
+
+    <div class="flagship-card fade-up stagger-2">
+      <p class="event-name">Second Saturday</p>
+      <p class="event-date">&#9670; Every 2nd Saturday of the Month</p>
+      <p class="event-desc">A powerful gathering of women united in faith — featuring worship, teaching, testimonies, and community. You will not leave the same way you came.</p>
+      <div class="event-meta">
+        <span>&#128336; 9:00 AM — 1:00 PM</span>
+        <span>&#127968; Kingdom Envoys Ministries, Nairobi</span>
+        <span>&#128222; 0790822347</span>
+        <span>&#9993; eternalexcellencies@gmail.com</span>
+      </div>
+      <div class="btn-group">
+        <a href="https://wa.me/254790822347?text=I%20want%20to%20attend%20the%20next%20Second%20Saturday%20gathering." class="btn btn-gold" target="_blank" rel="noopener">Reserve My Spot</a>
+        <a href="events.html" class="btn btn-outline">All Events</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     3 PILLARS
+══════════════════════════════ -->
+<section class="pillars clip-top-left" id="pillars">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header fade-up">
+      <p class="section-label">&#9670; Our Foundation</p>
+      <div class="section-rule">
+        <h2 class="section-title">The Three Pillars</h2>
+      </div>
+      <p style="font-size:0.95rem;color:rgba(42,42,42,0.65);max-width:520px;margin:0 auto;line-height:1.75;">Everything we do at EEWM is built on three unshakeable foundations that shape every woman into who God created her to be.</p>
+    </div>
+
+    <div class="pillars-grid">
+      <!-- Pillar 1: Discipleship -->
+      <div class="pillar-card fade-up stagger-1">
+        <div class="pillar-img img-placeholder" data-label="pillar-discipleship.jpg">pillar‑discipleship.jpg</div>
+        <p class="pillar-number">Pillar One</p>
+        <h3 class="pillar-name">Discipleship</h3>
+        <p class="pillar-desc">We believe every woman is called to grow deeper in the Word of God. Through intentional study, mentorship, and accountability, we walk together toward Christlikeness — one truth at a time.</p>
+        <p class="pillar-scripture">"Go and make disciples of all nations…" — Matthew 28:19</p>
+      </div>
+
+      <!-- Pillar 2: Empowerment -->
+      <div class="pillar-card fade-up stagger-2">
+        <div class="pillar-img img-placeholder" data-label="pillar-empowerment.jpg">pillar‑empowerment.jpg</div>
+        <p class="pillar-number">Pillar Two</p>
+        <h3 class="pillar-name">Empowerment</h3>
+        <p class="pillar-desc">Faith without action is incomplete. EEWM equips women with practical tools — entrepreneurial skills, financial wisdom, leadership training — so that purpose meets provision.</p>
+        <p class="pillar-scripture">"She sees that her trading is profitable." — Proverbs 31:18</p>
+      </div>
+
+      <!-- Pillar 3: Community -->
+      <div class="pillar-card fade-up stagger-3">
+        <div class="pillar-img img-placeholder" data-label="pillar-community.jpg">pillar‑community.jpg</div>
+        <p class="pillar-number">Pillar Three</p>
+        <h3 class="pillar-name">Community</h3>
+        <p class="pillar-desc">Iron sharpens iron. We build authentic sisterhood — a safe space where women celebrate victories, carry each other's burdens, and spur one another toward excellence and love.</p>
+        <p class="pillar-scripture">"As iron sharpens iron, so one person sharpens another." — Proverbs 27:17</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     BOOK TEASER
+══════════════════════════════ -->
+<section class="book-teaser" id="book-teaser">
+  <div class="book-inner">
+    <div class="book-cover fade-up">
+      <div class="img-placeholder" style="height:320px;width:220px;" data-label="book-featured.jpg">book‑featured.jpg</div>
+    </div>
+    <div class="book-info fade-up stagger-2">
+      <p class="section-label">&#9670; Featured Book</p>
+      <h2 class="book-title">Healing the Scars No One Can See</h2>
+      <p class="book-author">by EEWM Leadership</p>
+      <p class="book-desc">A deeply compassionate and Spirit-led journey through the hidden wounds that many women carry in silence — wounds of rejection, betrayal, shame, and loss. Drawing from scripture and lived testimony, this book walks you toward the wholeness that only God can bring, one scar at a time.</p>
+      <p class="book-price"><span>Price</span>KSh 850</p>
+      <div class="btn-group">
+        <a href="https://wa.me/254790822347?text=I%27d%20like%20to%20order%20%27Healing%20the%20Scars%20No%20One%20Can%20See%27." class="btn btn-gold" target="_blank" rel="noopener">
+          &#128172; Get This Book
+        </a>
+        <a href="bookstore.html" class="btn btn-outline">View All Books</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <!-- Col 1: Logo + tagline -->
+    <div>
+      <a href="index.html" class="footer-logo">EEWM</a>
+      <p class="footer-tagline">"A Joy of Many Generations"</p>
+      <p style="font-size:0.8rem;color:rgba(250,248,244,0.4);margin-top:1rem;line-height:1.6;">A faith-based women's discipleship and empowerment movement based in Kenya.</p>
+    </div>
+
+    <!-- Col 2: Quick links -->
+    <div>
+      <p class="footer-heading">Quick Links</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="events.html">Events &amp; Media</a></li>
+        <li><a href="bookstore.html">Bookstore</a></li>
+        <li><a href="join.html">Join Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 3: Social -->
+    <div>
+      <p class="footer-heading">Connect With Us</p>
+      <div class="social-icons" style="margin-bottom:1.2rem;">
+        <a href="#" class="social-icon" title="Facebook" aria-label="Facebook">f</a>
+        <a href="#" class="social-icon" title="Instagram" aria-label="Instagram">&#9749;</a>
+        <a href="#" class="social-icon" title="YouTube" aria-label="YouTube">&#9654;</a>
+        <a href="https://wa.me/254790822347" class="social-icon" title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener">&#128172;</a>
+      </div>
+      <p style="font-size:0.78rem;color:rgba(250,248,244,0.45);line-height:1.6;">WhatsApp: <a href="https://wa.me/254790822347" style="color:var(--gold);text-decoration:none;">0790822347</a><br />
+      Email: <a href="mailto:eternalexcellencies@gmail.com" style="color:var(--gold);text-decoration:none;">eternalexcellencies@gmail.com</a></p>
+    </div>
+
+    <!-- Col 4: Email capture -->
+    <div>
+      <p class="footer-heading">Stay Inspired</p>
+      <p style="font-size:0.8rem;color:rgba(250,248,244,0.45);line-height:1.6;margin-bottom:1rem;">Receive devotionals, event updates, and encouragement straight to your inbox.</p>
+      <div class="email-capture">
+        <input type="text" placeholder="Your name" id="footer-name" />
+        <input type="email" placeholder="Your email address" id="footer-email" />
+        <button onclick="subscribeFooter()">Subscribe</button>
+      </div>
+      <p id="footer-msg" style="font-size:0.75rem;color:var(--gold);margin-top:0.5rem;display:none;">Thank you! You're now subscribed. ✦</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 EEWM — Eternal Excellencies Women Ministry. All rights reserved.</p>
+    <p>Made with faith &amp; purpose in Kenya ✦</p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════
+     SCRIPTS
+══════════════════════════════ -->
+<script>
+  // ── Hamburger ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  // ── Carousel ──
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  const slideNum = document.getElementById('slide-num');
+  let current = 0;
+  let timer;
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    slideNum.textContent = String(current + 1).padStart(2, '0');
+  }
+
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 5000);
+  }
+
+  document.getElementById('prev-btn').addEventListener('click', () => { goTo(current - 1); startTimer(); });
+  document.getElementById('next-btn').addEventListener('click', () => { goTo(current + 1); startTimer(); });
+  dots.forEach(d => d.addEventListener('click', () => { goTo(+d.dataset.index); startTimer(); }));
+  startTimer();
+
+  // ── Sticky nav shadow ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('main-nav').style.background = window.scrollY > 10 ? 'rgba(27,31,74,0.99)' : 'rgba(27,31,74,0.97)';
+  });
+
+  // ── Scroll animations ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── Footer subscribe ──
+  function subscribeFooter() {
+    const name = document.getElementById('footer-name').value.trim();
+    const email = document.getElementById('footer-email').value.trim();
+    if (!email) return;
+    document.getElementById('footer-msg').style.display = 'block';
+    document.getElementById('footer-name').value = '';
+    document.getElementById('footer-email').value = '';
+  }
+</script>
+</body>
+</html>
